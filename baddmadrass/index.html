@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bäddmadrass i kallskum, 120 och 105</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* Layout: kort rekommendation, kort i två kolumner, kompakt tabell, bortvalda i en enkel lista. Samma stil som högtalarsidan. */
+:root {
+  --bg: #f2f4f2; --surface: #ffffff; --ink: #1b2220; --muted: #5a6561; --line: #dde2df;
+  --accent: #2c5a5e; --accent-soft: #e3eeee; --ok: #2d7a4c; --part: #9a6a12;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141917; --surface: #1c2321; --ink: #e8ecea; --muted: #9aa6a1; --line: #2e3734;
+    --accent: #7fb7b9; --accent-soft: #23302f; --ok: #7fcf9c; --part: #e0b25a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1c2321; --ink: #e8ecea; --muted: #9aa6a1; --line: #2e3734;
+  --accent: #7fb7b9; --accent-soft: #23302f; --ok: #7fcf9c; --part: #e0b25a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 32px; }
+section { display: grid; gap: 12px; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+h1 { font-family: var(--font-display); font-size: clamp(32px, 6vw, 46px); line-height: 1.05; }
+h2 { font-family: var(--font-display); font-size: 26px; }
+h3 { font-size: 19px; font-weight: 600; }
+p { margin: 0; max-width: 62ch; }
+.lead { color: var(--muted); font-size: 17px; }
+.meta { color: var(--muted); font-size: 13px; }
+header { display: grid; gap: 10px; }
+.verdict { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 2px; }
+.verdict strong { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; }
+.card.top { border-color: var(--accent); }
+.body { padding: 16px 18px 18px; display: grid; gap: 8px; align-content: start; }
+.title { display: flex; align-items: baseline; gap: 10px; }
+.rank { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.price { font-family: var(--font-display); font-size: 28px; line-height: 1.1; }
+.price span { font-family: var(--font-body); font-size: 14px; color: var(--muted); }
+.spec { font-size: 14px; color: var(--muted); }
+.note { font-size: 14px; }
+.note b { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 6px; font-size: 15px; }
+.links a { color: var(--accent); font-weight: 600; }
+.btn { background: var(--accent); color: var(--surface) !important; text-decoration: none; padding: 9px 14px; border-radius: 8px; }
+a:focus-visible { outline: 3px solid var(--part); outline-offset: 2px; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child th, tr:last-child td { border-bottom: none; }
+thead th { font-weight: 600; background: var(--bg); }
+tbody th { font-weight: 600; position: sticky; left: 0; background: var(--surface); }
+.y { color: var(--ok); font-weight: 600; }
+.p { color: var(--part); font-weight: 600; }
+
+.dropped { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 15px; margin: 0; }
+.dropped dt { font-weight: 600; }
+.dropped dd { margin: 0; color: var(--muted); }
+
+details { font-size: 13px; color: var(--muted); }
+summary { cursor: pointer; }
+details ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+details a { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .cards { grid-template-columns: 1fr; }
+  .dropped { grid-template-columns: 1fr; gap: 0; }
+  .dropped dd { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <h1>Bäddmadrass i kallskum, 120 och 105</h1>
+  <p class="lead">Mjuk och fluffig yta som inte trycks ihop, med kärna av kallskum eller högelastiskt skum. Samma modell ska finnas i 120x200 och 105x200, och riktpriset är runt 2 000 kr styck.</p>
+  <div class="verdict"><p><strong>Förstahandsval: Mio Delux Sleep.</strong> Testvinnare med fluffig yta, cirka 4 640 kr för båda med Mios erbjudande.</p><p><strong>Budget: Mio Delux Sense.</strong> Kallskum för cirka 2 840 kr för båda, men med fastare yta.</p><p><strong>Värd ett samtal: PASS of Sweden Classic 8 cm.</strong> Finns i alla storlekar, men skumtyp och pris per storlek behöver kollas.</p></div>
+  <p class="meta">Priser 29–30 november 2026. Mios erbjudande 25 % vid köp av två gäller till och med 30/11.</p>
+</header>
+
+<section>
+  <h2>De tre</h2>
+<div class="cards" aria-label="Rekommenderade bäddmadrasser">
+  <article class="card top">
+    <div class="body">
+      <div class="title"><span class="rank">1</span><h3>Mio Delux Sleep</h3></div>
+      <p class="price num">ca 4 640 kr <span>för båda, med 25 % vid köp av två</span></p>
+      <p>Den som bäst har visat att den är mjuk utan att tappa formen. Högelastiskt hypersoft skum omslutet av hålfibervadd ger den fluffiga ytan.</p>
+      <p class="spec">8 cm · 120x200 för 3 695 kr · 105x200 för 2 495 kr · Svanenmärkt, tillverkad i Småland</p>
+      <p class="note"><b>Test:</b> Delade förstaplatsen i Testfaktas test 2025 med 8,1. Bedömd som mjuk, med 91 % återhämtning i skumkärnan. 4,6 av 5 i 1 096 omdömen hos Mio.</p>
+      <p class="note"><b>Obs:</b> Mios sida säger inte om rabatten gäller båda madrasserna eller olika storlekar. Kontrollera summan i kassan.</p>
+      <div class="links"><a class="btn" href="https://www.mio.se/p/delux-sleep-b%C3%A4ddmadrass/471826?ck_bedModel=insteg&amp;ck_bedSize=120x200&amp;ck_bedUpholster=12307_10040">Köp hos Mio</a><a href="https://www.mio.se/p/delux-sleep-baddmadrass-80-210-cm/471826?ck_bedModel=insteg&amp;ck_bedSize=105x200&amp;ck_bedUpholster=12307_10040">105x200</a><a href="https://www.testfakta.se/sites/default/files/2025-10/ak_12803-Ba%CC%88ddmadrasser%28081025%29.pdf">Testfakta</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="body">
+      <div class="title"><span class="rank">2</span><h3>Mio Delux Sense</h3></div>
+      <p class="price num">ca 2 840 kr <span>för båda, med 25 % vid köp av två</span></p>
+      <p>Billigast i kallskum av dem som finns i båda storlekarna. Känslan är stabil med en något fastare yta.</p>
+      <p class="spec">6 cm · 120x200 för 1 995 kr · 105x200 för 1 795 kr · överdrag tvättbart i 30 °C</p>
+      <p class="note"><b>Betyg:</b> 4,4 av 5 i 459 omdömen hos Mio. Svanenmärkt och tillverkad i Småland.</p>
+      <p class="note"><b>Obs:</b> Mindre fluffig än Delux Sleep. Priset för 105x200 visades med teckenstörningar, så dubbelkolla det i varukorgen.</p>
+      <div class="links"><a class="btn" href="https://www.mio.se/p/delux-sense--b%C3%A4ddmadrass/471810?ck_bedModel=insteg&amp;ck_bedSize=120x200&amp;ck_bedUpholster=12307_10040">Köp hos Mio</a><a href="https://www.mio.se/p/delux-sense--b%C3%A4ddmadrass/471810?ck_bedModel=insteg&amp;ck_bedSize=105x200&amp;ck_bedUpholster=12307_10040">105x200</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="body">
+      <div class="title"><span class="rank">3</span><h3>PASS of Sweden Classic 8 cm</h3></div>
+      <p class="price num">2 500 kr <span>ord. 5 000 kr, oklart per storlek</span></p>
+      <p>Finns i alla storlekar och säljs separat i butikerna i Täby, Skogås och Västerås.</p>
+      <p class="spec">8 cm · ”35 kg rich foam” med öppen cellstruktur · leverans två veckor</p>
+      <p class="note"><b>Känsla:</b> Beskrivs som en balans mellan mjukhet och stabilitet.</p>
+      <p class="note"><b>Obs:</b> Sidan säger inte om skummet är kallskum eller om priset gäller per storlek. Ring 021-30 70 00 och fråga efter skumtyp, densitet och pris för 105 och 120.</p>
+      <div class="links"><a class="btn" href="https://passofsweden.se/tillbehor/bm-classic-8cm">Se hos PASS of Sweden</a><a href="https://passofsweden.se/produkter/tillbehor">Alla bäddmadrasser</a></div>
+    </div>
+  </article>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Mio Delux Sleep</th><th scope="col">Mio Delux Sense</th><th scope="col">PASS Classic 8 cm</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tjocklek</th><td class="num">8 cm</td><td class="num">6 cm</td><td class="num">8 cm</td></tr>
+      <tr><th scope="row">Kärna</th><td class="y">Högelastiskt hypersoft skum</td><td class="y">Högelastiskt skum</td><td class="p">”35 kg rich foam”, typ oklar</td></tr>
+      <tr><th scope="row">Yta</th><td class="y">Fluffig, hålfibervadd</td><td class="p">Stabil, något fastare</td><td class="num">Mjukhet och stabilitet</td></tr>
+      <tr><th scope="row">Finns i 120 och 105</th><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja, alla storlekar</td></tr>
+      <tr><th scope="row">120x200</th><td class="num">3 695 kr</td><td class="num">1 995 kr</td><td class="p">2 500 kr, oklart</td></tr>
+      <tr><th scope="row">105x200</th><td class="num">2 495 kr</td><td class="num">1 795 kr</td><td class="p">Oklart</td></tr>
+      <tr><th scope="row">Båda tillsammans</th><td class="num">ca 4 640 kr</td><td class="num">ca 2 840 kr</td><td class="p">ca 5 000 kr om priset gäller per styck</td></tr>
+      <tr><th scope="row">Betyg</th><td class="num">4,6 av 5 (1 096) · Testfakta 8,1</td><td class="num">4,4 av 5 (459)</td><td class="num">Anges inte</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section>
+  <h2>Bortvalda</h2>
+  <dl class="dropped">
+    <dt>Scandinavian Choice Kallskum 10 cm</dt><dd>Mjuk och tjock för 2 199 kr, men finns bara i 80, 120 och 160, inte i 105.</dd>
+    <dt>JYSK KJELLA</dt><dd>Kallskum 48 kg/m³ för 1 000 kr, men slut på webben och i alla butiker i 120x200.</dd>
+    <dt>IKEA NISSEHOLM</dt><dd>Högelastisk men bara 5 cm, med fastare och ovanpåliggande känsla. 995 kr.</dd>
+    <dt>Mio Roma Family</dt><dd>Fluffig med fibervadd för 1 095 kr, men kärnan är softskum och inte angiven som kallskum.</dd>
+    <dt>JYSK FRAMVAREN</dt><dd>8 cm för 1 350 kr, men kärnan är memoryskum.</dd>
+    <dt>Sova 24SJU Classic Soft</dt><dd>2 cm polyeterskum och överdrag som inte går att tvätta. 2 516 kr.</dd>
+    <dt>Bädda Gosig</dt><dd>Slutsåld i 120x200, och kärnan är 3 cm skum med fiber.</dd>
+    <dt>Folkhemmet</dt><dd>Bäddmadrasserna hittades bara som del av kontinentalsängar, till exempel Gimle med 5 cm Softflex-kärna. Fråga i butiken i Täby om de säljs separat.</dd>
+  </dl>
+</section>
+
+<details>
+  <summary>Källor</summary>
+  <ul>
+    <li><a href="https://www.mio.se/p/delux-sleep-b%C3%A4ddmadrass/471826?ck_bedModel=insteg&amp;ck_bedSize=120x200&amp;ck_bedUpholster=12307_10040">Mio Delux Sleep 120x200, pris, material och omdömen</a></li>
+    <li><a href="https://www.mio.se/p/delux-sleep-baddmadrass-80-210-cm/471826?ck_bedModel=insteg&amp;ck_bedSize=105x200&amp;ck_bedUpholster=12307_10040">Mio Delux Sleep 105x200, pris och erbjudande</a></li>
+    <li><a href="https://www.mio.se/p/delux-sense--b%C3%A4ddmadrass/471810?ck_bedModel=insteg&amp;ck_bedSize=120x200&amp;ck_bedUpholster=12307_10040">Mio Delux Sense 120x200, pris, känsla och omdömen</a></li>
+    <li><a href="https://www.mio.se/p/delux-sense--b%C3%A4ddmadrass/471810?ck_bedModel=insteg&amp;ck_bedSize=105x200&amp;ck_bedUpholster=12307_10040">Mio Delux Sense 105x200, pris</a></li>
+    <li><a href="https://www.testfakta.se/sites/default/files/2025-10/ak_12803-Ba%CC%88ddmadrasser%28081025%29.pdf">Testfakta, bäddmadrasser 2025</a></li>
+    <li><a href="https://www.tv4.se/artikel/70EcorSuemmusrrXMkTS8K/haer-aer-arets-baesta-och-saemsta-baeddmadrasser">TV4 om Testfaktas test</a></li>
+    <li><a href="https://passofsweden.se/tillbehor/bm-classic-8cm">PASS of Sweden Classic 8 cm</a></li>
+    <li><a href="https://passofsweden.se/produkter/tillbehor">PASS of Sweden, bäddmadrasser</a></li>
+    <li><a href="https://www.chilli.se/m%C3%B6bler/s%C3%A4ngar/madrass/b%C3%A4ddmadrass/b%C3%A4ddmadrass-120x200-kallskum-vit-p1658691-v96508">Scandinavian Choice Kallskum hos Chilli, pris och storlekar</a></li>
+    <li><a href="https://jysk.se/sovrum/madrasser/baddmadrasser/baddmadrass-120x200cm-kjella">JYSK KJELLA</a></li>
+    <li><a href="https://jysk.se/sovrum/madrasser/baddmadrasser/baddmadrass-120x200cm-framvaren">JYSK FRAMVAREN</a></li>
+    <li><a href="https://www.ikea.com/se/sv/p/nisseholm-baeddmadrass-vit-60558321">IKEA NISSEHOLM</a></li>
+    <li><a href="https://www.mio.se/p/roma-family-baddmadrass-80-180-cm/466793?ck_bedSize=120x200">Mio Roma Family</a></li>
+    <li><a href="https://www.sova.se/madrasser/baddmadrasser/24sju-classic-soft-baddmadrass/11268409.html">Sova 24SJU Classic Soft</a></li>
+    <li><a href="https://www.bedda.se/products/badda-gosig-8-cm-120-x-200">Bädda Gosig</a></li>
+    <li><a href="https://folkhemmet.com/products/gimle-kontinentalsang-120x200-cm">Folkhemmet, Gimle kontinentalsäng</a></li>
+  </ul>
+</details>
+
+</main>
+</body>
+</html>
