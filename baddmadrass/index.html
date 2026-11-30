@@ -45,8 +45,10 @@ header { display: grid; gap: 10px; }
 .num { font-variant-numeric: tabular-nums; }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .card.top { border-color: var(--accent); }
+.photo { height: 240px; background: #fff; padding: 12px; }
+.photo img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
 .body { padding: 16px 18px 18px; display: grid; gap: 8px; align-content: start; }
 .title { display: flex; align-items: baseline; gap: 10px; }
 .rank { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -91,14 +93,15 @@ details a { color: var(--accent); }
 <header>
   <h1>Bäddmadrass i kallskum, 120 och 105</h1>
   <p class="lead">Mjuk och fluffig yta som inte trycks ihop, med kärna av kallskum eller högelastiskt skum. Samma modell ska finnas i 120x200 och 105x200, och riktpriset är runt 2 000 kr styck.</p>
-  <div class="verdict"><p><strong>Förstahandsval: Mio Delux Sleep.</strong> Testvinnare med fluffig yta, cirka 4 640 kr för båda med Mios erbjudande.</p><p><strong>Budget: Mio Delux Sense.</strong> Kallskum för cirka 2 840 kr för båda, men med fastare yta.</p><p><strong>Värd ett samtal: PASS of Sweden Classic 8 cm.</strong> Finns i alla storlekar, men skumtyp och pris per storlek behöver kollas.</p></div>
-  <p class="meta">Priser 29–30 november 2026. Mios erbjudande 25 % vid köp av två gäller till och med 30/11.</p>
+  <div class="verdict"><p><strong>Förstahandsval: Mio Delux Sleep.</strong> Testvinnare med fluffig yta, cirka 4 640 kr för båda med Mios erbjudande.</p><p><strong>Budget: Mio Delux Sense.</strong> Kallskum för cirka 2 840 kr för båda, men med fastare yta.</p><p><strong>Att känna på i Arninge: PASS of Sweden Classic 8 cm.</strong> 6 200 kr för båda, men skumtypen behöver kollas.</p></div>
+  <p class="meta">Priser 29–30 november 2026. Mios erbjudande 25 % vid köp av två gäller till och med 30/11. Bilderna kommer från butikernas produktsidor.</p>
 </header>
 
 <section>
   <h2>De tre</h2>
 <div class="cards" aria-label="Rekommenderade bäddmadrasser">
   <article class="card top">
+    <div class="photo"><img src="bilder/mio-delux-sleep.jpg" alt="Vit, kuddsydd Mio Delux Sleep, delvis upprullad"></div>
     <div class="body">
       <div class="title"><span class="rank">1</span><h3>Mio Delux Sleep</h3></div>
       <p class="price num">ca 4 640 kr <span>för båda, med 25 % vid köp av två</span></p>
@@ -110,6 +113,7 @@ details a { color: var(--accent); }
     </div>
   </article>
   <article class="card">
+    <div class="photo"><img src="bilder/mio-delux-sense.jpg" alt="Vit, rutquiltad Mio Delux Sense, delvis upprullad"></div>
     <div class="body">
       <div class="title"><span class="rank">2</span><h3>Mio Delux Sense</h3></div>
       <p class="price num">ca 2 840 kr <span>för båda, med 25 % vid köp av två</span></p>
@@ -121,13 +125,14 @@ details a { color: var(--accent); }
     </div>
   </article>
   <article class="card">
+    <div class="photo"><img src="bilder/pass-classic-8cm.jpg" alt="Ljusgrå PASS of Sweden Classic 8 cm med rombmönstrad kant"></div>
     <div class="body">
       <div class="title"><span class="rank">3</span><h3>PASS of Sweden Classic 8 cm</h3></div>
-      <p class="price num">2 500 kr <span>ord. 5 000 kr, oklart per storlek</span></p>
-      <p>Finns i alla storlekar och säljs separat i butikerna i Täby, Skogås och Västerås.</p>
-      <p class="spec">8 cm · ”35 kg rich foam” med öppen cellstruktur · leverans två veckor</p>
-      <p class="note"><b>Känsla:</b> Beskrivs som en balans mellan mjukhet och stabilitet.</p>
-      <p class="note"><b>Obs:</b> Sidan säger inte om skummet är kallskum eller om priset gäller per storlek. Ring 021-30 70 00 och fråga efter skumtyp, densitet och pris för 105 och 120.</p>
+      <p class="price num">6 200 kr <span>för båda, 50 % rabatt</span></p>
+      <p>Finns i alla storlekar och säljs separat. Butiken i Arninge gör det lätt att känna på den först.</p>
+      <p class="spec">8 cm · 120x200 för 3 300 kr (ord. 6 600) · 105x200 för 2 900 kr (ord. 5 800) · leverans två veckor</p>
+      <p class="note"><b>Känsla:</b> Kärnan beskrivs som ”35 kg rich foam” med öppen cellstruktur och en balans mellan mjukhet och stabilitet.</p>
+      <p class="note"><b>Obs:</b> Sidan säger inte om skummet är kallskum. Fråga i butiken eller ring 021-30 70 00.</p>
       <div class="links"><a class="btn" href="https://passofsweden.se/tillbehor/bm-classic-8cm">Se hos PASS of Sweden</a><a href="https://passofsweden.se/produkter/tillbehor">Alla bäddmadrasser</a></div>
     </div>
   </article>
@@ -140,9 +145,9 @@ details a { color: var(--accent); }
       <tr><th scope="row">Kärna</th><td class="y">Högelastiskt hypersoft skum</td><td class="y">Högelastiskt skum</td><td class="p">”35 kg rich foam”, typ oklar</td></tr>
       <tr><th scope="row">Yta</th><td class="y">Fluffig, hålfibervadd</td><td class="p">Stabil, något fastare</td><td class="num">Mjukhet och stabilitet</td></tr>
       <tr><th scope="row">Finns i 120 och 105</th><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja, alla storlekar</td></tr>
-      <tr><th scope="row">120x200</th><td class="num">3 695 kr</td><td class="num">1 995 kr</td><td class="p">2 500 kr, oklart</td></tr>
-      <tr><th scope="row">105x200</th><td class="num">2 495 kr</td><td class="num">1 795 kr</td><td class="p">Oklart</td></tr>
-      <tr><th scope="row">Båda tillsammans</th><td class="num">ca 4 640 kr</td><td class="num">ca 2 840 kr</td><td class="p">ca 5 000 kr om priset gäller per styck</td></tr>
+      <tr><th scope="row">120x200</th><td class="num">3 695 kr</td><td class="num">1 995 kr</td><td class="num">3 300 kr</td></tr>
+      <tr><th scope="row">105x200</th><td class="num">2 495 kr</td><td class="num">1 795 kr</td><td class="num">2 900 kr</td></tr>
+      <tr><th scope="row">Båda tillsammans</th><td class="num">ca 4 640 kr med 25 %</td><td class="num">ca 2 840 kr med 25 %</td><td class="num">6 200 kr</td></tr>
       <tr><th scope="row">Betyg</th><td class="num">4,6 av 5 (1 096) · Testfakta 8,1</td><td class="num">4,4 av 5 (459)</td><td class="num">Anges inte</td></tr>
     </tbody>
   </table>
@@ -172,7 +177,7 @@ details a { color: var(--accent); }
     <li><a href="https://www.mio.se/p/delux-sense--b%C3%A4ddmadrass/471810?ck_bedModel=insteg&amp;ck_bedSize=105x200&amp;ck_bedUpholster=12307_10040">Mio Delux Sense 105x200, pris</a></li>
     <li><a href="https://www.testfakta.se/sites/default/files/2025-10/ak_12803-Ba%CC%88ddmadrasser%28081025%29.pdf">Testfakta, bäddmadrasser 2025</a></li>
     <li><a href="https://www.tv4.se/artikel/70EcorSuemmusrrXMkTS8K/haer-aer-arets-baesta-och-saemsta-baeddmadrasser">TV4 om Testfaktas test</a></li>
-    <li><a href="https://passofsweden.se/tillbehor/bm-classic-8cm">PASS of Sweden Classic 8 cm</a></li>
+    <li><a href="https://passofsweden.se/tillbehor/bm-classic-8cm">PASS of Sweden Classic 8 cm, pris per storlek och material</a></li>
     <li><a href="https://passofsweden.se/produkter/tillbehor">PASS of Sweden, bäddmadrasser</a></li>
     <li><a href="https://www.chilli.se/m%C3%B6bler/s%C3%A4ngar/madrass/b%C3%A4ddmadrass/b%C3%A4ddmadrass-120x200-kallskum-vit-p1658691-v96508">Scandinavian Choice Kallskum hos Chilli, pris och storlekar</a></li>
     <li><a href="https://jysk.se/sovrum/madrasser/baddmadrasser/baddmadrass-120x200cm-kjella">JYSK KJELLA</a></li>
